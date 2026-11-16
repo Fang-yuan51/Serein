@@ -770,7 +770,6 @@ impl MessagingUi {
 									guild_id: id.to_string(),
 								}],
 							);
-							ui.separator();
 						}
 						if let Item::Folder(id) = item {
 							ui.set_width(232.0);

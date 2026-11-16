@@ -430,6 +430,11 @@ impl ChannelMenu {
 					guild_id: guild.to_string(),
 				}],
 			);
+			ui.separator();
+			if row(ui, "server-menu-copy-id-item-copy-server-id", true, false).clicked() {
+				ui.ctx().copy_text(guild.to_string());
+				ui.close();
+			}
 		});
 	}
 

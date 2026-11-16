@@ -222,7 +222,6 @@ impl Cache {
 	pub(super) fn invalidate(&mut self) {
 		self.key = None;
 	}
-
 	/// The listed conversation before or after `from` that passes `wanted`, wrapping around.
 	/// From outside the list, the first or last one.
 	pub(super) fn step(
@@ -242,6 +241,19 @@ impl Cache {
 			})
 			.map(|index| self.order[index])
 			.find(|id| Some(*id) != from && wanted(*id))
+	}
+	pub(super) fn visible_channels(&self, state: &State) -> Vec<model::Id> {
+		let mut channels = Vec::new();
+		for row in &self.rows {
+			if let CachedRow::Channel(index, _, _) = *row {
+				if let Some(channel) = state.channels.get(index) {
+					if channel.supports_text() || channel.kind == 2 || matches!(channel.kind, 15 | 16) {
+						channels.push(channel.id);
+					}
+				}
+			}
+		}
+		channels
 	}
 }
 
